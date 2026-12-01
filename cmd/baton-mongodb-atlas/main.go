@@ -21,6 +21,9 @@ func main() {
 		version,
 		cfg.Config,
 		connector.New,
-		connectorrunner.WithDefaultCapabilitiesConnectorBuilderV2(&connector.MongoDB{}),
+		connectorrunner.WithDefaultCapabilitiesConnectorBuilderV2(&connector.MongoDB{
+			EnableMongoDriver:   true,
+			EnableSyncDatabases: true,
+		}),
 	)
 }

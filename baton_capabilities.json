@@ -3,6 +3,40 @@
   "resourceTypeCapabilities": [
     {
       "resourceType": {
+        "id": "collection",
+        "displayName": "Collection",
+        "traits": [
+          "TRAIT_APP"
+        ],
+        "annotations": [
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.SkipEntitlementsAndGrants"
+          }
+        ],
+        "description": "MongoDB Collection"
+      },
+      "capabilities": [
+        "CAPABILITY_SYNC"
+      ],
+      "permissions": {}
+    },
+    {
+      "resourceType": {
+        "id": "database",
+        "displayName": "Database",
+        "traits": [
+          "TRAIT_APP"
+        ],
+        "description": "MongoDB Database"
+      },
+      "capabilities": [
+        "CAPABILITY_SYNC",
+        "CAPABILITY_PROVISION"
+      ],
+      "permissions": {}
+    },
+    {
+      "resourceType": {
         "id": "database_user",
         "displayName": "Database User",
         "traits": [

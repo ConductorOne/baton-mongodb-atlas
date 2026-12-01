@@ -16,6 +16,7 @@ sidebarTitle: "MongoDB Atlas"
 | Projects | <Icon icon="square-check" iconType="solid"  color="#c937ae"/> | <Icon icon="square-check" iconType="solid"  color="#c937ae"/> |
 | Clusters | <Icon icon="square-check" iconType="solid"  color="#c937ae"/> |  |
 | Databases | <Icon icon="square-check" iconType="solid"  color="#c937ae"/> | <Icon icon="square-check" iconType="solid"  color="#c937ae"/> |
+| Collections | <Icon icon="square-check" iconType="solid"  color="#c937ae"/> |  |
 | Database users | <Icon icon="square-check" iconType="solid"  color="#c937ae"/> | <Icon icon="square-check" iconType="solid"  color="#c937ae"/> |
 | Organization API Keys | <Icon icon="square-check" iconType="solid"  color="#c937ae"/> |  |
 
@@ -27,8 +28,8 @@ Granting a project role adds it to the user's existing project roles, or adds th
 
 **Notes:**
 
-- The Provision column for Database users covers deletion. The connector addresses a database user under the `admin` authentication database, so deletion applies to `SCRAM-SHA` users. Creating a database user is part of account provisioning, covered by the Accounts row.
-- Databases sync only when the cluster reports them. Keep **Sync Databases** enabled; it is on by default. Free-tier clusters do not report databases to the Atlas monitoring API, so they sync no databases under the default settings. Enable **Enable Mongo Driver** to discover databases and collections through a direct connection to the cluster instead.
+- Provisioning for Database users is deletion only. Deleting a database user works only for `SCRAM-SHA` users. Database users are created through account provisioning (the Accounts row).
+- **Sync Databases** is on by default. Free-tier clusters sync no databases unless **Enable Mongo Driver** is on, which discovers databases and collections over a direct connection to the cluster.
 - Project access covers these eleven Atlas project roles: `GROUP_OWNER`, `GROUP_CLUSTER_MANAGER`, `GROUP_DATA_ACCESS_ADMIN`, `GROUP_DATA_ACCESS_READ_WRITE`, `GROUP_DATA_ACCESS_READ_ONLY`, `GROUP_READ_ONLY`, `GROUP_SEARCH_INDEX_EDITOR`, `GROUP_STREAM_PROCESSING_OWNER`, `GROUP_BACKUP_MANAGER`, `GROUP_OBSERVABILITY_VIEWER`, and `GROUP_DATABASE_ACCESS_ADMIN`. A user holding any other project role appears in C1 without it, so that access is invisible to an access review.
 - Database access covers the `dbAdmin`, `read`, and `readWrite` roles granted on a database. Roles scoped to a single collection, and database roles outside those three, sync without a grant.
 
@@ -98,7 +99,7 @@ In the **Organization Permissions** area, select the relevant permissions:
 
    - To provision accounts: One of **Project Owner**, **Project Charts Admin**, **Project Stream Processing Owner**, or **Project Database Access Admin**
 
-   - To grant and revoke project roles: **Project Owner**. The other three roles above do not carry the Project Access Manager rights these operations require, and a key holding one of them syncs normally and then fails every project role grant with `USER_UNAUTHORIZED`
+   - To grant and revoke project roles: **Project Owner**. With any of the other three roles, project role grants fail with `USER_UNAUTHORIZED`.
 
    - To provision teams and projects, create invitations to the org for newly provisioned users, and sync data: **Organization Owner**
 
@@ -115,7 +116,7 @@ If you're using a self-hosted connector, add the IP address of your connector ho
 </Tip>
 </Step>
 <Step>
-**Optional.** To sync databases and collections, for each project, add the IP addresses listed on the [C1 Baton FAQ page](/baton/faq#which-ip-addresses-does-conductorone-use-for-connectors) to **Database & Network Access** > **IP Access List**. See the **Sync Databases** and **Enable Mongo Driver** configuration options below.
+**Optional.** If you enable **Enable Mongo Driver**, for each project, add the IP addresses listed on the [C1 Baton FAQ page](/baton/faq#which-ip-addresses-does-conductorone-use-for-connectors) to **Database & Network Access** > **IP Access List**. See the **Enable Mongo Driver** configuration option below.
 </Step>
 <Step>
 Carefully copy and save the public key and private key.
@@ -173,7 +174,7 @@ Paste the private key into the **Private key** field.
 **Optional.** If desired, click to enable **Create Invite**, which will create email invitations for new MongoDB accounts provisioned by C1.
 </Step>
 <Step>
-**Optional.** If desired, click to enable **Sync Databases** and **Enable Mongo Driver**. The combination of these two settings allows the connector to discover and sync databases and collections from MongoDB Atlas clusters.
+**Optional.** **Sync Databases** is on by default. To also sync collections, or to sync databases on free-tier clusters, click to enable **Enable Mongo Driver**.
 </Step>
 <Step>
 **Optional.** If desired, click to enable **Enable Delete Database User when only having read@admin**. This tells the connector to delete database users that only have the `read@admin` role when revoking access.
@@ -262,7 +263,7 @@ stringData:
   # Optional: include if you want invitation emails to be created for newly created user accounts
   BATON_CREATE_INVITE_KEY: "true"
 
-  # Optional: include if you want to sync databases and roles
+  # Optional: on by default and required by BATON_ENABLE_MONGO_DRIVER. Set to "false" to skip syncing databases and their roles
   BATON_ENABLE_SYNC_DATABASES: "true"
 
   # Optional: include to discover databases and collections over a direct connection to the

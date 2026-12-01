@@ -26,8 +26,8 @@ type MongoDB struct {
 	client                         *admin.APIClient
 	createInviteKey                bool
 	mongodriver                    *mongodriver.MongoDriver
-	enableMongoDriver              bool
-	enableSyncDatabases            bool
+	EnableMongoDriver              bool
+	EnableSyncDatabases            bool
 	deleteDatabaseUserWithReadOnly bool
 	mProxy                         *mongoconfig.MongoProxy
 }
@@ -40,14 +40,14 @@ func (d *MongoDB) ResourceSyncers(_ context.Context) []connectorbuilder.Resource
 		newTeamBuilder(d.client),
 		newProjectBuilder(d.client),
 		newDatabaseUserBuilder(d.client),
-		newMongoClusterBuilder(d.client, d.enableSyncDatabases),
+		newMongoClusterBuilder(d.client, d.EnableSyncDatabases),
 		newOrgApiKeyBuilder(d.client),
 	}
 
-	if d.enableSyncDatabases {
-		builders = append(builders, newDatabaseBuilder(d.client, d.enableMongoDriver, d.mongodriver, d.deleteDatabaseUserWithReadOnly))
+	if d.EnableSyncDatabases {
+		builders = append(builders, newDatabaseBuilder(d.client, d.EnableMongoDriver, d.mongodriver, d.deleteDatabaseUserWithReadOnly))
 
-		if d.enableMongoDriver {
+		if d.EnableMongoDriver {
 			builders = append(builders, newCollectionBuilder(d.client, d.mongodriver))
 		}
 	}
@@ -223,8 +223,8 @@ func New(ctx context.Context, config *cfg.Mongodbatlas, opts *cli.ConnectorOpts)
 		client:                         client,
 		createInviteKey:                config.CreateInviteKey,
 		mongodriver:                    mongodriver.NewMongoDriver(client, time.Minute*30, mProxy),
-		enableSyncDatabases:            config.EnableSyncDatabases,
-		enableMongoDriver:              config.EnableMongoDriver,
+		EnableSyncDatabases:            config.EnableSyncDatabases,
+		EnableMongoDriver:              config.EnableMongoDriver,
 		deleteDatabaseUserWithReadOnly: config.DeleteDatabaseUserWithReadOnly,
 		mProxy:                         mProxy,
 	}, nil, nil
