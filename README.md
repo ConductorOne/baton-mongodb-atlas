@@ -4,7 +4,7 @@
 
 `baton-mongodb-atlas` is a connector for Baton built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It works with MongoDB Atlas API.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Prerequisites
 
@@ -26,13 +26,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_PUBLIC_KEY=key BATON_PRIVATE_KEY=private-key public.ecr.aws/conductorone/baton-mongodb-atlas:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-mongodb-atlas/cmd/baton-mongodb-atlas@main
 BATON_PUBLIC_KEY=key BATON_PRIVATE_KEY=private-key baton-mongodb-atlas
 baton resources
